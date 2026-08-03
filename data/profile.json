@@ -1,0 +1,18 @@
+{
+  "_comment": "Example profile: a strong backend engineer with little commercial experience. Replace with your own honest self-assessment — an inflated profile produces an inflated plan.",
+  "levels": {
+    "outbound": 0.15,
+    "discovery": 0.3,
+    "pricing": 0.25,
+    "scoping": 0.4,
+    "eval_design": 0.45,
+    "context_engineering": 0.55,
+    "systems_eng": 0.85,
+    "data_eng": 0.7,
+    "delivery_mgmt": 0.6,
+    "writing": 0.4,
+    "distribution": 0.1,
+    "ops_finance": 0.3,
+    "forecasting": 0.25
+  }
+}

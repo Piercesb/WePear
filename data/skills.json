@@ -1,0 +1,131 @@
+{
+  "_comment": [
+    "The skill graph. `hours_to_competence` is hours of deliberate practice from",
+    "zero to 'reliably good' (level 1.0) — not hours to feel comfortable, which",
+    "is roughly a fifth of it. Numbers are drawn from the usual observed range",
+    "for adults learning a professional skill part-time, and are meant to be",
+    "edited once you have your own data.",
+    "`half_life_months` is how fast the skill rots when unused. Note that the",
+    "commercial skills decay fastest and the analytical ones barely at all —",
+    "which is exactly backwards from how most engineers allocate their attention."
+  ],
+  "skills": [
+    {
+      "id": "outbound",
+      "name": "Cold outbound and pipeline generation",
+      "category": "commercial",
+      "hours_to_competence": 180,
+      "half_life_months": 9,
+      "description": "Building a target list, writing messages that get replies, and sending them every single day. The single highest-variance skill in the whole model: it multiplies the top of the funnel, so weakness here caps everything downstream regardless of how good the work is.",
+      "prerequisites": []
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery and qualification",
+      "category": "commercial",
+      "hours_to_competence": 120,
+      "half_life_months": 18,
+      "description": "Running a first call that finds the buyer's actual problem, its cost to them, and whether they can sign. Mostly the discipline of asking and then not talking.",
+      "prerequisites": ["outbound"]
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing and packaging",
+      "category": "commercial",
+      "hours_to_competence": 90,
+      "half_life_months": 36,
+      "description": "Pricing against the value of the outcome rather than the hours of input, and packaging work into a fixed scope a buyer can approve without a committee. Highest leverage per hour of study of anything on this list: it multiplies revenue without touching the funnel or the delivery.",
+      "prerequisites": []
+    },
+    {
+      "id": "scoping",
+      "name": "Scoping and proposal writing",
+      "category": "commercial",
+      "hours_to_competence": 80,
+      "half_life_months": 30,
+      "description": "Turning a vague need into a bounded statement of work with explicit exclusions. Directly controls delivery-hour overrun, which is the quiet killer of consulting margin.",
+      "prerequisites": ["discovery"]
+    },
+    {
+      "id": "eval_design",
+      "name": "Evaluation and benchmark design for AI systems",
+      "category": "technical",
+      "hours_to_competence": 250,
+      "half_life_months": 24,
+      "description": "Building task suites, rubrics, graders, and regression harnesses that tell you whether a model-based system actually got better. Sits squarely in the zone where general models cannot mark their own homework, which is why it prices well.",
+      "prerequisites": []
+    },
+    {
+      "id": "context_engineering",
+      "name": "Context engineering",
+      "category": "technical",
+      "hours_to_competence": 300,
+      "half_life_months": 18,
+      "description": "Retrieval, memory, tool definitions, and agent orchestration — everything outside the model weights that determines whether the system works. Jeff Dean's stated locus of the next wave of progress, and short-lived knowledge: an 18-month half-life because the substrate moves.",
+      "prerequisites": []
+    },
+    {
+      "id": "systems_eng",
+      "name": "Production systems engineering",
+      "category": "technical",
+      "hours_to_competence": 600,
+      "half_life_months": 60,
+      "description": "Services that stay up, data that stays correct, deploys that roll back. The durable, slowly-decaying base that makes the fast-moving AI layer sellable to anyone with a budget.",
+      "prerequisites": []
+    },
+    {
+      "id": "data_eng",
+      "name": "Data engineering and pipelines",
+      "category": "technical",
+      "hours_to_competence": 400,
+      "half_life_months": 48,
+      "description": "Ingestion, transformation, warehousing, backfills, correctness under replay. Unglamorous and permanently in demand, which makes it excellent ballast.",
+      "prerequisites": ["systems_eng"]
+    },
+    {
+      "id": "delivery_mgmt",
+      "name": "Project delivery under commitment",
+      "category": "operational",
+      "hours_to_competence": 150,
+      "half_life_months": 36,
+      "description": "Shipping the scoped thing by the promised date without gold-plating. Determines referral rate, which is the cheapest lead source that exists.",
+      "prerequisites": []
+    },
+    {
+      "id": "writing",
+      "name": "Technical writing in public",
+      "category": "distribution",
+      "hours_to_competence": 200,
+      "half_life_months": 48,
+      "description": "Writing that demonstrates competence to strangers. Slow-acting and compounding: near-zero return inside a six-month window, large return after eighteen months. Include it knowing you are paying now to be paid later.",
+      "prerequisites": []
+    },
+    {
+      "id": "distribution",
+      "name": "Audience and distribution building",
+      "category": "distribution",
+      "hours_to_competence": 350,
+      "half_life_months": 24,
+      "description": "Getting repeatable attention from people who could buy. The binding constraint on every product-shaped venture — the reason products score badly on a six-month clock is almost always that this is missing, not that the product is bad.",
+      "prerequisites": ["writing"]
+    },
+    {
+      "id": "ops_finance",
+      "name": "Business operations, contracts, and tax",
+      "category": "operational",
+      "hours_to_competence": 100,
+      "half_life_months": 60,
+      "description": "Entity, contracts, invoicing, collections, quarterly tax, bookkeeping. Contributes no revenue and prevents catastrophes: unpaid invoices and a surprise tax bill are the two most common ways a nominally successful six months ends with no money.",
+      "prerequisites": []
+    },
+    {
+      "id": "forecasting",
+      "name": "Calibrated forecasting",
+      "category": "analytical",
+      "hours_to_competence": 120,
+      "half_life_months": 72,
+      "description": "Making numeric predictions with honest error bars and scoring yourself afterwards. The skill that makes every other number in this engine trustworthy, and the one nobody practises.",
+      "prerequisites": []
+    }
+  ]
+}
