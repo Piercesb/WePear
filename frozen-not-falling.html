@@ -1,0 +1,807 @@
+<title>Frozen, Not Falling</title>
+<style>
+  :root {
+    --ground: #EDF0F4;
+    --surface: #FFFFFF;
+    --surface-2: #E4E9EF;
+    --ink: #10161F;
+    --ink-muted: #5A6675;
+    --ink-faint: #8A94A2;
+    --rule: #CBD3DD;
+    --rule-soft: #DDE3EA;
+    --true: #0F6E62;
+    --true-wash: #DCEBE8;
+    --false: #9E4436;
+    --false-wash: #F2E1DC;
+    --warn: #8A6410;
+
+    --f-display: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --f-body: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
+    --f-data: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0D1218;
+      --surface: #151C25;
+      --surface-2: #1D2631;
+      --ink: #E4E9EF;
+      --ink-muted: #97A3B2;
+      --ink-faint: #6B7787;
+      --rule: #2A3542;
+      --rule-soft: #202935;
+      --true: #3FB3A0;
+      --true-wash: #14312D;
+      --false: #E0725A;
+      --false-wash: #331E19;
+      --warn: #C9A24A;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0D1218;
+    --surface: #151C25;
+    --surface-2: #1D2631;
+    --ink: #E4E9EF;
+    --ink-muted: #97A3B2;
+    --ink-faint: #6B7787;
+    --rule: #2A3542;
+    --rule-soft: #202935;
+    --true: #3FB3A0;
+    --true-wash: #14312D;
+    --false: #E0725A;
+    --false-wash: #331E19;
+    --warn: #C9A24A;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.62;
+    margin: 0;
+    padding: 0 24px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .col {
+    max-width: 68ch;
+  }
+
+  p { margin: 0 0 1.05em; }
+  p:last-child { margin-bottom: 0; }
+
+  a { color: var(--true); text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--true);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    padding: 72px 0 40px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .kicker {
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(44px, 7.5vw, 82px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    margin: 0 0 24px;
+    text-wrap: balance;
+    max-width: 15ch;
+  }
+
+  .standfirst {
+    font-size: clamp(18px, 2.2vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-muted);
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .standfirst strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- sections ---------- */
+
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .eyebrow {
+    font-family: var(--f-data);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--true);
+    margin: 0 0 14px;
+    display: block;
+  }
+
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(27px, 3.6vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 22px;
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+
+  h3 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-family: var(--f-display);
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 450;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+    max-width: 62ch;
+    margin: 0 0 26px;
+  }
+
+  /* ---------- hero comparison ---------- */
+
+  .versus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 34px 0 26px;
+  }
+
+  @media (max-width: 720px) {
+    .versus { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--ink-faint);
+    padding: 24px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card.is-false { border-top-color: var(--false); }
+  .card.is-true { border-top-color: var(--true); }
+
+  .card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ticker {
+    font-family: var(--f-data);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .is-false .ticker { color: var(--false); }
+  .is-true .ticker { color: var(--true); }
+
+  .co {
+    font-family: var(--f-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: -0.005em;
+  }
+
+  .stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 0;
+  }
+
+  .stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .stat:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .stat-k {
+    font-family: var(--f-display);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .stat-v {
+    font-family: var(--f-data);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .stat-v.neg { color: var(--false); }
+  .stat-v.pos { color: var(--true); }
+
+  .verdict {
+    font-family: var(--f-display);
+    font-size: 13.5px;
+    line-height: 1.45;
+    padding: 13px 15px;
+    font-weight: 500;
+  }
+  .is-false .verdict { background: var(--false-wash); color: var(--false); }
+  .is-true .verdict { background: var(--true-wash); color: var(--true); }
+
+  /* ---------- pull ---------- */
+
+  .pull {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(21px, 2.9vw, 27px);
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    border-left: 4px solid var(--true);
+    padding: 4px 0 4px 22px;
+    margin: 34px 0;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  /* ---------- tables ---------- */
+
+  .scroller {
+    overflow-x: auto;
+    margin: 28px 0;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-family: var(--f-display);
+    font-size: 14px;
+  }
+
+  th {
+    text-align: left;
+    font-family: var(--f-data);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  td.num {
+    font-family: var(--f-data);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td.metric { font-weight: 600; color: var(--ink); }
+  .then { color: var(--false); }
+  .now { color: var(--true); }
+
+  /* ---------- ladder ---------- */
+
+  .plays {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 30px 0 0;
+  }
+
+  .play {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 720px) {
+    .play { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  .play-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cap {
+    font-family: var(--f-data);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag {
+    font-family: var(--f-data);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    align-self: flex-start;
+    font-weight: 600;
+  }
+  .tag.mkt { background: var(--surface-2); color: var(--ink-muted); }
+  .tag.biz { background: var(--true-wash); color: var(--true); }
+
+  .play-body p { font-size: 15.5px; line-height: 1.55; }
+  .play-body p:last-child { margin-bottom: 0; }
+
+  .mech {
+    font-family: var(--f-display);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 11px;
+    margin-top: 13px;
+  }
+  .mech b {
+    font-family: var(--f-data);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- kill criteria ---------- */
+
+  .kills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .kill {
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--false);
+    background: var(--surface);
+    padding: 18px 20px;
+  }
+
+  .kill-trigger {
+    font-family: var(--f-data);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--false);
+    font-variant-numeric: tabular-nums;
+    display: block;
+    margin-bottom: 7px;
+  }
+
+  .kill p {
+    font-family: var(--f-display);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* ---------- misc ---------- */
+
+  ul.clean {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 64ch;
+  }
+
+  ul.clean li {
+    padding-left: 26px;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.62em;
+    width: 9px;
+    height: 2px;
+    background: var(--true);
+  }
+
+  code {
+    font-family: var(--f-data);
+    font-size: 0.88em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    font-weight: 600;
+  }
+
+  .note {
+    font-family: var(--f-display);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    margin-top: 56px;
+    max-width: 70ch;
+  }
+
+  .sources {
+    font-family: var(--f-display);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-top: 18px;
+  }
+  .sources a { color: var(--ink-muted); }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">
+      <span>Positioning Note</span>
+      <span>13 Aug 2026</span>
+      <span>Housing &amp; Mortgage Credit</span>
+    </div>
+    <h1>Frozen, Not Falling</h1>
+    <p class="standfirst">The post you sent is built on a real number and the wrong cause. UWM did fall 34.78% on 6 August — <strong>on dilution and a derivatives loss, not on housing credit.</strong> The same week, its largest competitor posted its most profitable quarter in four years. That gap is the whole opportunity.</p>
+  </header>
+
+  <section>
+    <span class="eyebrow">The Claim</span>
+    <div class="col">
+      <h2>What actually happened to UWM</h2>
+      <p class="lede">Barchart reported the drop accurately. Eric Spracklen attached a cause to it that the filings don't support, and Russell Brand amplified the cause, not the number.</p>
+      <p>UWM Holdings went from $1.84 to $1.20 on 6 August 2026. Here is what the earnings release actually contained:</p>
+      <ul class="clean">
+        <li><strong>Revenue of $888.0M — a beat of roughly 20% against consensus.</strong> The business sold more than analysts expected, not less.</li>
+        <li><strong>Adjusted EBITDA of positive $185.9M.</strong> Operations generated cash.</li>
+        <li>A net loss of $451.9M, driven substantially by <em>derivative and mortgage-servicing-rights marks</em> — hedge accounting on a servicing book, which reverses when rates move the other way.</li>
+        <li>A $1.65B preferred equity injection from Oaktree and the Ishbia family, a $400M rights offering, and roughly 330M warrants.</li>
+        <li>The common dividend suspended on 5 August.</li>
+      </ul>
+      <p>Read that list again. A company whose revenue beats by 20% and whose adjusted EBITDA is positive is not a company being killed by its end market. It is a company diluting its common shareholders to repair a balance sheet. Those are different diseases, and only one of them is contagious.</p>
+      <p>The stock fell because each existing share now owns a much smaller slice of the company and no longer pays a dividend. That is a capital-structure event. It tells you a great deal about UWM's hedging desk and almost nothing about whether Americans are defaulting on mortgages.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">The Control Group</span>
+    <h2>Same industry, same rates, same week</h2>
+    <div class="col">
+      <p class="lede">If the US housing market were collapsing, no large mortgage originator could post record market share and its best profit in four years. One did.</p>
+    </div>
+
+    <div class="versus">
+      <div class="card is-false">
+        <div class="card-head">
+          <span class="ticker">UWMC</span>
+          <span class="co">UWM Holdings &middot; Q2 2026</span>
+        </div>
+        <div class="stat-list">
+          <div class="stat"><span class="stat-k">Revenue</span><span class="stat-v">$888.0M</span></div>
+          <div class="stat"><span class="stat-k">vs. consensus</span><span class="stat-v pos">beat ~20%</span></div>
+          <div class="stat"><span class="stat-k">Net loss</span><span class="stat-v neg">&minus;$451.9M</span></div>
+          <div class="stat"><span class="stat-k">Adj. EBITDA</span><span class="stat-v pos">+$185.9M</span></div>
+          <div class="stat"><span class="stat-k">EPS vs est.</span><span class="stat-v neg">&minus;$0.23 / +$0.09</span></div>
+          <div class="stat"><span class="stat-k">Share reaction</span><span class="stat-v neg">&minus;34.78%</span></div>
+        </div>
+        <p class="verdict">Balance sheet repaired at the common shareholder's expense: $1.65B preferred, $400M rights offering, ~330M warrants, dividend cut.</p>
+      </div>
+
+      <div class="card is-true">
+        <div class="card-head">
+          <span class="ticker">RKT</span>
+          <span class="co">Rocket Companies &middot; Q2 2026</span>
+        </div>
+        <div class="stat-list">
+          <div class="stat"><span class="stat-k">Revenue</span><span class="stat-v">$2.78B</span></div>
+          <div class="stat"><span class="stat-k">Year ago</span><span class="stat-v">$1.45B</span></div>
+          <div class="stat"><span class="stat-k">Closed originations</span><span class="stat-v">$49.1B</span></div>
+          <div class="stat"><span class="stat-k">Purchase share</span><span class="stat-v pos">6.2% &larr; 5.5%</span></div>
+          <div class="stat"><span class="stat-k">Refi share</span><span class="stat-v pos">14.3% &larr; 12.2%</span></div>
+          <div class="stat"><span class="stat-k">Profitability</span><span class="stat-v pos">best in 4 yrs</span></div>
+        </div>
+        <p class="verdict">Revenue nearly doubled year over year, in what the industry itself called one of the toughest spring markets in years.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>This is the single most useful fact in the entire story, and it is missing from every version of the post that went viral. Two companies, the same product, the same interest rates, the same borrowers, reporting days apart. One imploded. One nearly doubled revenue and took share in both purchase and refinance.</p>
+      <p>A market-wide collapse does not distribute itself that way. Sector-wide demand shocks hit competitors together — that is what makes them sector-wide. When one firm blows up and its nearest rival simultaneously prints a four-year record, the cause is inside the firm that blew up.</p>
+      <p class="pull">The market repriced an entire sector on a headline that was actually about one company's derivatives book.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">The 2008 Test</span>
+    <div class="col">
+      <h2>The comparison fails on the only metric that matters</h2>
+      <p class="lede">2008 was not a story about home prices. It was a story about borrowers who owned nothing and could not pay. Both of those conditions are absent.</p>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="then">2008&ndash;2010 crisis</th>
+            <th class="now">Now (2026)</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="metric">Mortgage delinquency</td>
+            <td class="num then">10.1% peak</td>
+            <td class="num now">1.89%</td>
+            <td>Roughly one-fifth of crisis levels. Borrowers are paying.</td>
+          </tr>
+          <tr>
+            <td class="metric">Average loan-to-value</td>
+            <td class="num then">&gt;70%</td>
+            <td class="num now">43%</td>
+            <td>The cushion that did not exist in 2008 is now enormous.</td>
+          </tr>
+          <tr>
+            <td class="metric">Homeowner equity</td>
+            <td class="num then">widely negative</td>
+            <td class="num now">$17.9T</td>
+            <td>A record, about $310,500 per mortgaged home.</td>
+          </tr>
+          <tr>
+            <td class="metric">Equity-rich properties</td>
+            <td class="num then">&mdash;</td>
+            <td class="num now">43.3%</td>
+            <td>Debt under half of value on nearly half the market.</td>
+          </tr>
+          <tr>
+            <td class="metric">Foreclosure inventory</td>
+            <td class="num then">~4.6% peak</td>
+            <td class="num now">0.4%</td>
+            <td>A six-year high, from a near-zero base. Both are true.</td>
+          </tr>
+          <tr>
+            <td class="metric">Median home price</td>
+            <td class="num then">&minus;27% peak-to-trough</td>
+            <td class="num now">$410,700, +0.5% y/y</td>
+            <td>Price growth accelerated five straight months into July.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>In 2008, roughly a quarter of subprime adjustable-rate mortgages were ninety days delinquent or already in foreclosure. Teaser rates reset, borrowers with no equity walked away, and the losses detonated inside the securities built on top of them. It was a <em>solvency</em> crisis, and the fuel was bad underwriting.</p>
+      <p>Today's borrower has a fixed rate, a credit score that cleared post-crisis underwriting, and an average of $310,500 in equity. A homeowner with that much equity does not default — they sell, and they clear the loan. Shorting American housing here means betting against a $17.9 trillion cushion.</p>
+      <p>The honest version of the bearish case is not "2008 again." It is "foreclosures are at a six-year high" — which is true, and which describes moving from 0.3% to 0.4%. That is a real direction with a trivial magnitude. It deserves monitoring, not a doomsday post.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">The Real Dislocation</span>
+    <div class="col">
+      <h2>Volume is what broke, and volume is what recovers</h2>
+      <p class="lede">Nothing is wrong with the credit. Everything is wrong with the transaction rate. That distinction is the entire investable thesis.</p>
+      <p>The 30-year fixed sits near 6.6&ndash;6.8%. The Fed has held 3.50&ndash;3.75% for all of 2026, and at the July meeting several members voted to <em>raise</em>. Fannie Mae expects about 6.4% through year-end; the MBA sees roughly 6.5%. Goldman does not model cuts until June and December of 2027.</p>
+      <p>So the market is jammed, not broken. Sellers with 3% mortgages will not move. Buyers cannot afford 6.7%. Inventory backs up. Origination volume — the thing mortgage companies are actually paid for — stays suppressed. This is a liquidity freeze wearing a collapse costume, and the two look identical on a stock chart while calling for opposite trades.</p>
+      <p class="pull">Behind the freeze sits a cohort of borrowers who took 7%+ mortgages in 2023&ndash;2025 and will refinance the instant they can.</p>
+      <p>That cohort is the coiled spring, and it is the part of this that actually has a clock on it. Those loans are above market <em>today</em>. They do not need home prices to rise, inventory to clear, or the economy to boom. They need one thing: the 30-year to break somewhere near 5.75&ndash;6%. At that level, refinancing goes from irrational to obviously correct for millions of loans at once, and origination volume does not drift upward — it steps.</p>
+      <p>That is the event worth positioning for over your two-year window, and the consensus rate path puts it inside that window rather than beyond it.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">On &ldquo;Win Rate&rdquo;</span>
+    <div class="col">
+      <h2>The metric you asked for is the one that bankrupts small accounts</h2>
+      <p class="lede">You asked me to build something with a win rate. I want to answer that directly rather than quietly give you something else, because win rate is the single most dangerous number in trading.</p>
+      <p>Win rate and payoff size are inversely related, and you choose where on that curve you sit:</p>
+      <ul class="clean">
+        <li><strong>Selling options premium</strong> wins 80&ndash;90% of the time. The losses are five to ten times the wins. A year of clean profits is erased by one bad week, and the strategy's worst days arrive precisely when everything else you own is also falling.</li>
+        <li><strong>Buying asymmetry</strong> — long-dated calls, small directional bets — wins 25&ndash;35% of the time. The winners pay five to twenty times. Most positions expire worthless and the strategy still compounds.</li>
+      </ul>
+      <p>What determines whether you make money is expectancy, not hit rate: <code>(win% × avg win) − (loss% × avg loss)</code>. A 35% win rate with 6:1 payoffs is a superb business. A 90% win rate with 10:1 losses is a slow bankruptcy that feels wonderful for eleven months.</p>
+      <p>This matters more for you than for a large account, because of one asymmetry that has nothing to do with markets: <strong>a small account cannot survive the high-win-rate strategies.</strong> A large fund selling premium can absorb the blow-up and continue. If you put a meaningful share of a small account into a negative-skew strategy, the tenth trade takes the account and there is no eleventh. Small capital must sit on the positive-skew side of that curve, where the worst case is a defined premium and the best case is a multiple.</p>
+      <p>There is exactly one item in the next section with a genuinely high win rate, and it is not a trade. I have marked it.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">The Ladder</span>
+    <h2>Six structures, ordered by what small capital can actually do</h2>
+    <div class="col">
+      <p class="lede">Before the list, the arithmetic that should drive your decision. $1,000 compounding at an excellent 25% per year for two years returns about $562 in profit. The same $1,000 and the same two years spent building a lead-generation asset into the refinance wave can plausibly return ten to fifty times that. On genuinely small capital, the market is the worse instrument — not because returns are bad, but because the base is small. The business plays below are ranked accordingly.</p>
+    </div>
+
+    <div class="plays">
+
+      <div class="play">
+        <div class="play-meta">
+          <span class="cap">~$0&ndash;300</span>
+          <span class="tag biz">Business &middot; Highest win rate</span>
+        </div>
+        <div class="play-body">
+          <h3>Build the 2023&ndash;2025 refinance trigger list now, while it is worthless</h3>
+          <p>Mortgage origination date, amount, and lender are public record at the county level. The set of borrowers who closed at 7%+ between 2023 and 2025 is knowable today, costs almost nothing to assemble, and is worth very little right now — which is exactly why nobody is assembling it. The moment the 30-year breaks 6%, that list becomes the most contested asset in the industry, and qualified mortgage leads clear at roughly $20&ndash;200 each.</p>
+          <div class="mech"><b>Why it wins either way</b>If rates fall, you own the refinance list at the moment of maximum demand. If rates stay high, the same records identify equity-rich owners who cannot refinance their first mortgage and will tap a HELOC instead — the market that is live <em>today</em>. Both rate paths produce a buyer. That is the closest thing here to a real win rate, and it exists because the asset is useful under opposite outcomes rather than because a bet keeps landing.</div>
+        </div>
+      </div>
+
+      <div class="play">
+        <div class="play-meta">
+          <span class="cap">~$0&ndash;500</span>
+          <span class="tag biz">Business</span>
+        </div>
+        <div class="play-body">
+          <h3>Sell into the equity-tap market, not the purchase market</h3>
+          <p>There is $17.9 trillion in homeowner equity and roughly $11 trillion of it untapped. Owners holding 3% first mortgages will not refinance and lose that rate, but they will borrow against the house — that is why home-equity lending is the one growing segment in a frozen market. Lenders pay well for qualified HELOC leads, and the freeze that hurts everyone else is precisely what creates the demand.</p>
+          <div class="mech"><b>Why it works now</b>This is the only play here that does not require the rate environment to change at all. It is monetizing the jam itself.</div>
+        </div>
+      </div>
+
+      <div class="play">
+        <div class="play-meta">
+          <span class="cap">~$500&ndash;2,000</span>
+          <span class="tag mkt">Market</span>
+        </div>
+        <div class="play-body">
+          <h3>Own the operator the tape confused with the casualty</h3>
+          <p>The cleanest expression of everything above: hold shares in the originator that is demonstrably taking share and earning money, and avoid the one repairing its balance sheet through dilution. Rocket is at 14.3% refinance share and 6.2% purchase share, both records, with its best profit in four years — and it holds the largest claim on refinance volume the moment volume returns.</p>
+          <div class="mech"><b>Risk shape</b>Defined by position size; no leverage, no expiry, no margin call. If the freeze persists longer than expected you hold a profitable, share-gaining company rather than a decaying option. This is the position to size largest.</div>
+        </div>
+      </div>
+
+      <div class="play">
+        <div class="play-meta">
+          <span class="cap">~$300&ndash;1,000</span>
+          <span class="tag mkt">Market &middot; Asymmetric</span>
+        </div>
+        <div class="play-body">
+          <h3>Long-dated calls timed to the 2027 cut path</h3>
+          <p>The structural fit here is unusually clean: your stated horizon is two years, and the consensus rate-cut path lands in June and December 2027 — inside it. LEAPS dated into 2027&ndash;2028 on a quality originator convert the refinance-wave thesis into a defined-risk position where the maximum loss is the premium and the upside is a multiple.</p>
+          <div class="mech"><b>Honest failure mode</b>These expire worthless if the 30-year does not break, and the Fed voted nowhere near cutting in July — some members wanted a hike. Size this as money you have already spent. It is the positive-skew side of the curve from the previous section: expect to be wrong most of the time and paid heavily when right.</div>
+        </div>
+      </div>
+
+      <div class="play">
+        <div class="play-meta">
+          <span class="cap">~$100&ndash;500</span>
+          <span class="tag biz">Business</span>
+        </div>
+        <div class="play-body">
+          <h3>Publish the contrarian read while the collapse thesis is saturated</h3>
+          <p>The post you sent has 2,994 comments. Collapse content is massively oversupplied and the corrective read — frozen, not falling, with the credit data to prove it — is barely being written. That is an audience gap, and audience in this niche converts directly into the lead-generation businesses above rather than sitting as a separate venture.</p>
+          <div class="mech"><b>Compounding effect</b>This is the distribution layer for plays one and two. Run it alongside them, not instead of them.</div>
+        </div>
+      </div>
+
+      <div class="play">
+        <div class="play-meta">
+          <span class="cap">any size</span>
+          <span class="tag mkt">Market &middot; Avoid</span>
+        </div>
+        <div class="play-body">
+          <h3>The trade the post is actually recommending</h3>
+          <p>Shorting homebuilders, mortgage lenders, or housing broadly on a 2008 thesis. I am listing it to be explicit that I considered and rejected it. It requires a credit event, and delinquencies at 1.89% against a 10.1% crisis peak, 43% average LTV, and record equity say the credit event is not underway.</p>
+          <div class="mech"><b>What would change this</b>A labor-market break, not a rate move. See the kill criteria below — if unemployment turns, this line moves from "avoid" to "the only play on the page."</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Kill Criteria</span>
+    <div class="col">
+      <h2>What would prove me wrong, checked quarterly</h2>
+      <p class="lede">The failure mode of a contrarian thesis is holding it after it stops being true. These are the specific numbers that would flip this note, with the levels written down in advance so the decision is not made emotionally.</p>
+    </div>
+
+    <div class="kills">
+      <div class="kill">
+        <span class="kill-trigger">Delinquency &gt; 4%</span>
+        <p>From 1.89% today. This is the one that matters most. At 4% the credit thesis is genuinely breaking, the 2008 comparison stops being lazy, and every long position here is wrong.</p>
+      </div>
+      <div class="kill">
+        <span class="kill-trigger">Unemployment turns</span>
+        <p>The real risk to housing is jobs, not rates. People pay 6.7% mortgages when employed and default when they are not. A sustained rise in unemployment breaks this note faster than anything the Fed does.</p>
+      </div>
+      <div class="kill">
+        <span class="kill-trigger">Average LTV &gt; 55%</span>
+        <p>From 43%. Rising LTV means the equity cushion is eroding, either through price declines or cash-out borrowing. It is the early warning that precedes the delinquency signal.</p>
+      </div>
+      <div class="kill">
+        <span class="kill-trigger">30-yr breaks above 7.5%</span>
+        <p>The refinance-wave thesis has a direction requirement. Several FOMC members voted to hike in July — that is not a remote scenario, and it postpones the catalyst past your two-year window.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <p>This is analysis of public filings and market data as of 13 August 2026, not personalized investment advice — position sizing against your own circumstances is yours to decide. Figures are drawn from Q2 2026 company reports and the sources below; the dislocation described here is a thesis about cause, and theses are wrong sometimes, which is what the kill criteria are for.</p>
+    <div class="sources">
+      Sources:
+      <a href="https://www.housingwire.com/articles/uwm-2-05b-capital-q2-loss/">HousingWire &mdash; UWM raises $2.05B after $451.9M Q2 loss</a> &middot;
+      <a href="https://seekingalpha.com/news/4627976-uwm-holdings-stock-falls-35-after-q2-earnings-inches-closer-to-52-week-low">Seeking Alpha &mdash; UWM falls 35% after Q2</a> &middot;
+      <a href="https://wolfstreet.com/2026/08/06/derivative-losses-squish-already-crushed-uwm-the-largest-mortgage-lender-in-the-us-spacs-just-keep-on-giving/">Wolf Street &mdash; Derivative losses at UWM</a> &middot;
+      <a href="https://www.housingwire.com/articles/rocket-q2-2026-earnings/">HousingWire &mdash; Rocket gains purchase and refinance share, Q2 2026</a> &middot;
+      <a href="https://www.prnewswire.com/news-releases/rocket-companies-announces-second-quarter-2026-results-302845358.html">Rocket Companies &mdash; Q2 2026 results</a> &middot;
+      <a href="https://www.cotality.com/press-releases/us-homeowner-equity-plateau-q2-2026">Cotality &mdash; US homeowner equity</a> &middot;
+      <a href="https://www.cotality.com/press-releases/u-s-foreclosure-rate-reaches-six-year-high">Cotality &mdash; Foreclosure rate at six-year high</a> &middot;
+      <a href="https://www.housingwire.com/articles/ice-homeowner-equity-delinquency/">HousingWire &mdash; ICE on equity and delinquencies</a> &middot;
+      <a href="https://www.bankrate.com/mortgages/rate-trends/">Bankrate &mdash; Mortgage rate trends, 6&ndash;12 Aug 2026</a> &middot;
+      <a href="https://www.federalreserve.gov/newsevents/speech/bernanke20080505a.htm">Federal Reserve &mdash; Mortgage delinquencies and foreclosures (2008 baseline)</a>
+    </div>
+  </div>
+
+</div>
